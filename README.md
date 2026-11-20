@@ -1,4 +1,4 @@
-# Airbnb Clone
+# StayNest – Airbnb-style Full Stack Rental Booking App
 
 A full-stack Airbnb-style booking website built with the MERN stack (MongoDB, Express, React, Node.js).
 
