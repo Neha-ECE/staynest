@@ -17,8 +17,8 @@ cloudinary.config({
 });
 
 const app = express();
-app.set("trust proxy", 1);
 const PORT = process.env.PORT || 8000;
+app.set("trust proxy", 1);
 const isProduction = process.env.NODE_ENV === "production";
 
 if (isProduction) {
@@ -28,7 +28,7 @@ if (isProduction) {
 // CORS must come before the routes
 app.use(
     cors({
-        origin: "http://localhost:5173",
+        origin: process.env.CLIENT_URL || "http://localhost:5173",
         credentials: true,
         methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allowedHeaders: ["Content-Type", "Authorization"],
