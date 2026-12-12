@@ -5,7 +5,7 @@ import { useUser } from "../providers/UserProvider.jsx";
 
 axios.defaults.withCredentials = true;
 
-const API_URL = import.meta.env.vite_api_url || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 export default function RegisterPage() {
   const navigate = useNavigate();

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import { useUser } from "../providers/UserProvider.jsx";
 
-const API_URL = import.meta.env.vite_api_url || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 export default function ProfilePage() {
   const { user, login } = useUser();

@@ -3,7 +3,7 @@ import axios from "axios";
 import { useParams } from "react-router-dom";
 import { useUser } from "../providers/UserProvider.jsx";
 
-const API_URL = import.meta.env.vite_api_url || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL|| "http://localhost:8000";
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200";
 

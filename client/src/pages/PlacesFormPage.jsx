@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 
 axios.defaults.withCredentials = true;
 
-const API_URL = import.meta.env.vite_api_url || "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 const perksList = [
   { label: "Wi-Fi", value: "wifi" },
