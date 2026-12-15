@@ -10,12 +10,10 @@ export default function Header() {
 
   const handleLogout = async () => {
     try {
-      // clear the token cookie on the server
       await axios.get(`${API_URL}/user/logout`, { withCredentials: true });
     } catch (err) {
       console.log("Logout request failed:", err);
     } finally {
-      // clear the user in the app and localStorage
       logout();
       navigate("/");
     }
@@ -23,13 +21,34 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b bg-white">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <Link to="/" className="flex items-center gap-2">
           <span className="text-2xl font-bold text-rose-500">StayNest</span>
         </Link>
 
         {user ? (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/account/places/new"
+              className="rounded-full bg-rose-500 px-4 py-2 text-sm text-white"
+            >
+              + Add place
+            </Link>
+
+            <Link
+              to="/account/places"
+              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+            >
+              My places
+            </Link>
+
+            <Link
+              to="/account/bookings"
+              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+            >
+              My bookings
+            </Link>
+
             <Link
               to="/account"
               className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
@@ -40,7 +59,7 @@ export default function Header() {
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-full bg-rose-500 px-4 py-2 text-sm text-white"
+              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
             >
               Log out
             </button>
