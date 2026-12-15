@@ -1,6 +1,12 @@
-# Airbnb Clone
+# StayNest
 
 A full-stack Airbnb-style booking website built with the MERN stack (MongoDB, Express, React, Node.js).
+
+**Live demo:** https://staynest-weld-alpha.vercel.app
+
+**Backend API:** https://staynest-in3f.onrender.com
+
+Note: the backend runs on a free plan. The first load can take up to 50 seconds.
 
 ## Features
 

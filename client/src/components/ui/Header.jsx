@@ -25,7 +25,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 border-b bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
         <Link to="/" className="flex items-center gap-2">
-          <span className="text-2xl font-bold text-rose-500">Airbnb</span>
+          <span className="text-2xl font-bold text-rose-500">StayNest</span>
         </Link>
 
         {user ? (

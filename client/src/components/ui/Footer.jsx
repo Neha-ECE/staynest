@@ -11,7 +11,7 @@ export default function Footer() {
         </Link>
 
         <p className="text-sm text-gray-500">
-          © {new Date().getFullYear()} Airbnb Clone. All rights reserved.
+          © {new Date().getFullYear()} StayNest. All rights reserved.
         </p>
       </div>
     </footer>
