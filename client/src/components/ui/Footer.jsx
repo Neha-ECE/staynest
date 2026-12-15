@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 md:flex-row">
 
         <Link to="/" className="text-xl font-bold text-rose-500">
-          airbnb
+          StayNest
         </Link>
 
         <p className="text-sm text-gray-500">
