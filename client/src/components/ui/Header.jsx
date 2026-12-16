@@ -26,52 +26,61 @@ export default function Header() {
           <span className="text-2xl font-bold text-rose-500">StayNest</span>
         </Link>
 
-        {user ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/account/places/new"
-              className="rounded-full bg-rose-500 px-4 py-2 text-sm text-white"
-            >
-              + Add place
-            </Link>
-
-            <Link
-              to="/account/places"
-              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
-            >
-              My places
-            </Link>
-
-            <Link
-              to="/account/bookings"
-              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
-            >
-              My bookings
-            </Link>
-
-            <Link
-              to="/account"
-              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
-            >
-              {user.name}
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
-            >
-              Log out
-            </button>
-          </div>
-        ) : (
+        <div className="flex flex-wrap items-center gap-2">
           <Link
-            to="/login"
+            to="/"
             className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
           >
-            Log in
+            Home
           </Link>
-        )}
+
+          {user ? (
+            <>
+              <Link
+                to="/account/places/new"
+                className="rounded-full bg-rose-500 px-4 py-2 text-sm text-white"
+              >
+                + Add place
+              </Link>
+
+              <Link
+                to="/account/places"
+                className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+              >
+                My places
+              </Link>
+
+              <Link
+                to="/account/bookings"
+                className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+              >
+                My bookings
+              </Link>
+
+              <Link
+                to="/account"
+                className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+              >
+                {user.name}
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+              >
+                Log out
+              </button>
+            </>
+          ) : (
+            <Link
+              to="/login"
+              className="rounded-full border px-4 py-2 text-sm hover:shadow-md"
+            >
+              Log in
+            </Link>
+          )}
+        </div>
       </div>
     </header>
   );
