@@ -36,7 +36,12 @@ function App() {
 
             <Route
               path="/account/places/new"
-              element={<PlacesFormPage />}
+              element={<PlacesFormPage key="new" />}
+            />
+
+            <Route
+              path="/account/places/edit/:id"
+              element={<PlacesFormPage key="edit" />}
             />
 
             <Route

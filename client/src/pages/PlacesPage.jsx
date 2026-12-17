@@ -114,11 +114,18 @@ export default function PlacesPage() {
                   View Property
                 </Link>
 
+                <Link
+                  to={`/account/places/edit/${place._id}`}
+                  style={styles.editButton}
+                  >
+                  Edit
+                </Link>
+
                 <button
-                  onClick={() => handleDelete(place._id)}
-                  style={styles.deleteButton}
+                 onClick={() => handleDelete(place._id)}
+                 style={styles.deleteButton}
                 >
-                  Delete
+                 Delete
                 </button>
               </div>
             </div>
@@ -218,6 +225,15 @@ const styles = {
     backgroundColor: "#222",
     color: "#fff",
     padding: "10px",
+    borderRadius: "7px",
+    textDecoration: "none",
+    fontSize: "14px",
+  },
+    editButton: {
+    backgroundColor: "#fff",
+    color: "#222",
+    border: "1px solid #222",
+    padding: "10px 14px",
     borderRadius: "7px",
     textDecoration: "none",
     fontSize: "14px",

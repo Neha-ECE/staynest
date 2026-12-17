@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 axios.defaults.withCredentials = true;
 
@@ -17,6 +17,8 @@ const perksList = [
 
 export default function PlacesFormPage() {
   const navigate = useNavigate();
+  const { id } = useParams();
+  const isEdit = Boolean(id);
 
   const [formData, setFormData] = useState({
     title: "",
@@ -33,6 +35,42 @@ export default function PlacesFormPage() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [pageLoading, setPageLoading] = useState(isEdit);
+
+  // in edit mode, load the old values of the place
+  useEffect(() => {
+    if (!id) return;
+
+    const loadPlace = async () => {
+      try {
+        setPageLoading(true);
+        setError("");
+
+        const { data } = await axios.get(`${API_URL}/places/${id}`);
+        const place = data.place;
+
+        setFormData({
+          title: place.title || "",
+          address: place.address || "",
+          description: place.description || "",
+          perks: Array.isArray(place.perks) ? place.perks : [],
+          extraInfo: place.extraInfo || "",
+          maxGuests: place.maxGuest || 2,
+          price: place.price || "",
+        });
+
+        setPhotos(Array.isArray(place.photos) ? place.photos : []);
+      } catch (err) {
+        setError(
+          err.response?.data?.message || "Could not load this property."
+        );
+      } finally {
+        setPageLoading(false);
+      }
+    };
+
+    loadPlace();
+  }, [id]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -102,21 +140,32 @@ export default function PlacesFormPage() {
       return;
     }
 
+    if (Number(formData.maxGuests) < 1) {
+      setError("Maximum guests must be at least 1.");
+      return;
+    }
+
+    const body = {
+      title: formData.title,
+      address: formData.address,
+      addedPhotos: photos,
+      description: formData.description,
+      perks: formData.perks,
+      extraInfo: formData.extraInfo,
+      maxGuests: Number(formData.maxGuests),
+      price: Number(formData.price),
+    };
+
     try {
       setLoading(true);
 
-      await axios.post(`${API_URL}/places/add-place`, {
-        title: formData.title,
-        address: formData.address,
-        addedPhotos: photos,
-        description: formData.description,
-        perks: formData.perks,
-        extraInfo: formData.extraInfo,
-        maxGuests: Number(formData.maxGuests),
-        price: Number(formData.price),
-      });
-
-      setMessage("Property saved successfully!");
+      if (isEdit) {
+        await axios.put(`${API_URL}/places/update-place/${id}`, body);
+        setMessage("Property updated successfully!");
+      } else {
+        await axios.post(`${API_URL}/places/add-place`, body);
+        setMessage("Property saved successfully!");
+      }
 
       setTimeout(() => navigate("/account/places"), 1200);
     } catch (err) {
@@ -128,11 +177,23 @@ export default function PlacesFormPage() {
     }
   };
 
+  if (pageLoading) {
+    return (
+      <div style={styles.container}>
+        <p>Loading property...</p>
+      </div>
+    );
+  }
+
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h1>Add Your Property</h1>
-        <p>Share your space with guests and start hosting.</p>
+        <h1>{isEdit ? "Edit Your Property" : "Add Your Property"}</h1>
+        <p>
+          {isEdit
+            ? "Update the details of your property."
+            : "Share your space with guests and start hosting."}
+        </p>
       </div>
 
       <form onSubmit={handleSubmit} style={styles.form}>
@@ -259,7 +320,11 @@ export default function PlacesFormPage() {
           style={styles.submitButton}
           disabled={loading || uploading}
         >
-          {loading ? "Saving..." : "Save Property"}
+          {loading
+            ? "Saving..."
+            : isEdit
+            ? "Save Changes"
+            : "Save Property"}
         </button>
       </form>
     </div>
