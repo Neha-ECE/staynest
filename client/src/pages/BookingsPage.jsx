@@ -45,7 +45,7 @@ export default function BookingsPage() {
     <div style={styles.container}>
       <header style={styles.header}>
         <h1>My Bookings</h1>
-        <p>Your reservations from the database.</p>
+        <p>Your reservations.</p>
       </header>
 
       {loading && <p>Loading bookings...</p>}
