@@ -12,8 +12,8 @@ StayNest is a full-stack rental booking website built with the MERN stack (Mongo
 
 Use this account to try the app:
 
-- Email: `your_demo_email`
-- Password: `your_demo_password`
+- Email: `demo.staynest@example.com`
+- Password: `StayNest@Demo2026`
 
 This account is for testing only. Listings and photos are sample data.
 
