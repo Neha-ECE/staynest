@@ -13,6 +13,7 @@ const perkLabels = {
   pool: "🏊 Swimming pool",
   parking: "🚗 Free parking",
   kitchen: "🍳 Kitchen",
+  tv: "📺 TV",
 };
 
 export default function PlacePage() {
