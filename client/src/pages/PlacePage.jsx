@@ -68,6 +68,13 @@ export default function PlacePage() {
 
   const totalPrice = nights > 0 && place ? nights * place.price : 0;
 
+
+    // today's date in YYYY-MM-DD, so past dates cannot be picked
+  const todayStr = new Date(Date.now() - new Date().getTimezoneOffset() * 60000)
+    .toISOString()
+    .split("T")[0];
+
+
   const handleBooking = async (e) => {
     e.preventDefault();
     setBookingMessage("");
@@ -166,18 +173,20 @@ export default function PlacePage() {
           <label style={styles.label}>Check-in</label>
           <input
             type="date"
+            min={todayStr}
             value={checkIn}
             onChange={(e) => setCheckIn(e.target.value)}
             style={styles.input}
           />
 
           <label style={styles.label}>Check-out</label>
-          <input
-            type="date"
-            value={checkOut}
-            onChange={(e) => setCheckOut(e.target.value)}
-            style={styles.input}
-          />
+            <input
+              type="date"
+              min={checkIn || todayStr}
+              value={checkOut}
+              onChange={(e) => setCheckOut(e.target.value)}
+              style={styles.input}
+            />
 
           <label style={styles.label}>Guests</label>
           <input
