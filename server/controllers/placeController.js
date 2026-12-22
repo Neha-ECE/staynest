@@ -1,5 +1,7 @@
 const Place = require("../models/Place");
 
+const Booking = require("../models/Booking");
+
 // Add a new place
 exports.addPlace = async (req, res) => {
     try {
@@ -103,6 +105,46 @@ exports.getPlaces = async (req, res) => {
     try {
         const places = await Place.find();
         res.status(200).json(places);
+    } catch (err) {
+        console.log(err);
+        res.status(500).json({
+            message: "Internal server error",
+            error: err.message,
+        });
+    }
+};
+
+// Delete a place (only the owner can delete)
+exports.deletePlace = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const place = await Place.findById(id);
+
+        if (!place) {
+            return res.status(404).json({ message: "Place not found" });
+        }
+
+        if (place.owner.toString() !== req.user._id.toString()) {
+            return res.status(403).json({ message: "Unauthorized" });
+        }
+
+        // do not delete a place that still has upcoming bookings
+        const upcoming = await Booking.findOne({
+            place: id,
+            checkOut: { $gt: new Date() },
+        });
+
+        if (upcoming) {
+            return res.status(400).json({
+                message: "This place has upcoming bookings and cannot be deleted",
+            });
+        }
+
+        await Booking.deleteMany({ place: id });
+        await place.deleteOne();
+
+        res.status(200).json({ message: "Place deleted" });
     } catch (err) {
         console.log(err);
         res.status(500).json({

@@ -25,6 +25,8 @@ router.route('/user-places').get(isLoggedIn, userPlaces);
 // Not protected routes but sequence should not be interfered with
 router.route('/update-place/:id').put(isLoggedIn, updatePlace);
 
+router.route('/delete-place/:id').delete(isLoggedIn, deletePlace);
+
 router.route('/search/:key').get(searchPlaces);
 router.route('/:id').get(singlePlace);
 
