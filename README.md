@@ -1,6 +1,6 @@
 # StayNest
 
-StayNest is a full-stack rental booking website built with the MERN stack (MongoDB, Express, React, Node.js). Hosts can list and edit places with photos. Guests can search places, pick dates, and book a stay.
+StayNest is a full-stack rental booking website built with the MERN stack (MongoDB, Express, React, Node.js). Hosts can list, edit, and delete places with photos. Guests can search places, pick dates, and book a stay.
 
 **Live demo:** https://staynest-weld-alpha.vercel.app
 
@@ -54,25 +54,30 @@ Change the price, guests, facilities, and photos.
 - **Authentication:** register, log in, and log out with a JWT stored in a secure cookie.
 - **Password security:** passwords are hashed with bcrypt and never sent back in responses.
 - **Profile:** view and update your name and email.
+- **Hosting:** any logged-in user can list a place. Only the owner can edit or delete it.
 - **Add a property:** list a place with title, address, description, price, facilities, maximum guests, and photos.
 - **Edit a property:** update the details, facilities, guests, price, and photos of your own place.
+- **Delete a property:** remove your own place. A place with upcoming bookings cannot be deleted. Deleting a place also removes its old bookings.
 - **Photo upload:** property photos are stored on Cloudinary.
 - **Search:** find places by location, for example "Nainital".
 - **Place details:** view the description, facilities, and price of each place.
-- **Booking:** choose check-in and check-out dates. The total price is calculated automatically.
+- **Booking:** choose check-in and check-out dates. The total price is shown before you book.
+- **Server-side price:** the server calculates the final price (nights × price per night), so it cannot be changed from the browser.
+- **Date validation:** the server rejects past check-in dates and check-out dates that are not after check-in.
 - **Double-booking check:** the server blocks overlapping dates for the same place.
-- **Guest limit:** the server rejects bookings above the place's maximum guests.
+- **Guest limit:** the server rejects bookings above the place's maximum guests, and below 1 guest.
 - **My bookings:** view all your bookings with place details and dates.
 - **My properties:** view, edit, and delete your own listings.
 - **Navigation:** a dropdown menu with Home, Add place, My places, My bookings, Profile, and Log out.
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, React Router, Axios, Tailwind CSS
+- **Frontend:** React, Vite, React Router, Tailwind CSS
+- **HTTP requests:** Axios (sends requests from the React app to the API, with cookies)
 - **Backend:** Node.js, Express 5, Mongoose
 - **Database:** MongoDB Atlas
 - **Authentication:** JSON Web Token (JWT), bcryptjs, cookie-parser
-- **Image upload:** Multer, Cloudinary
+- **Image upload and storage:** Multer (receives the files) and Cloudinary (stores the photos)
 - **Deployment:** Vercel (frontend), Render (backend)
 
 ## Project Structure
@@ -175,12 +180,13 @@ The client uses `http://localhost:8000` as the API address by default. To use an
 - Secrets are stored in `.env`, which is not uploaded to GitHub.
 - Passwords are hashed, and the password is never sent back in responses.
 - Only the owner of a place can update or delete it.
-- Booking dates and guest limits are checked on the server, not only in the browser.
+- Booking dates, guest limits, and the final price are checked or calculated on the server, not only in the browser.
 
 ## Planned Features
 
 - Cancel a booking
 - Booking status labels (upcoming, ongoing, completed)
+- Separate guest and host roles
 - Payment integration
 - Map view for places
 
