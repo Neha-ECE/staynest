@@ -8,6 +8,7 @@ const {
     addPlace,
     getPlaces,
     updatePlace,
+    deletePlace,
     singlePlace,
     userPlaces,
     searchPlaces
